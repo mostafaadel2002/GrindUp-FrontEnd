@@ -1,0 +1,56 @@
+<section class="settings-page">
+  <h2 class="page-title">User Settings</h2>
+
+  <!-- رسائل حالة -->
+  <div *ngIf="errorMessage" class="status-msg error">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="successMessage" class="status-msg success">
+    {{ successMessage }}
+  </div>
+
+  <div *ngIf="isLoading" class="status-msg">
+    Loading your settings...
+  </div>
+
+  <div class="settings-card" *ngIf="!isLoading">
+    <h3 class="card-title">Workout Content</h3>
+
+    <div class="setting-row">
+      <div class="setting-info">
+        <div class="setting-label">Show advanced exercises</div>
+        <div class="setting-desc">
+          When enabled, you may see harder / advanced exercises in the
+          exercises list.
+        </div>
+      </div>
+
+      <div class="setting-control">
+        <label class="toggle-switch">
+          <input
+            type="checkbox"
+            [(ngModel)]="model.showAdvancedExercises"
+            name="showAdvancedExercises"
+          />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" (click)="onSave()" [disabled]="isSaving">
+        {{ isSaving ? 'Saving...' : 'Save Settings' }}
+      </button>
+
+      <button
+        type="button"
+        class="btn-secondary"
+        (click)="onReset()"
+        [disabled]="isSaving"
+      >
+        Reset to default
+      </button>
+    </div>
+  </div>
+</section>

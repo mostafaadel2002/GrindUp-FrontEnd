@@ -1,0 +1,68 @@
+<section class="plan-details-page" *ngIf="!isLoading">
+  <a routerLink="/workout-plans" class="back-link">← Back to workout plans</a>
+
+  <div *ngIf="errorMessage" class="status-msg error">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="plan" class="plan-header-card">
+    <h2 class="plan-title">{{ plan.name }}</h2>
+
+    <p class="plan-meta">
+      <span><strong>Level:</strong> {{ plan.level }}</span>
+      <span><strong>Goal:</strong> {{ plan.goal }}</span>
+      <span><strong>Duration:</strong> {{ plan.durationWeeks }} weeks</span>
+    </p>
+
+    <p class="plan-description">
+      {{ plan.description }}
+    </p>
+  </div>
+
+  <div *ngIf="plan?.exercises?.length; else noExercises" class="ex-table-card">
+    <h3 class="section-title">Exercises in this plan</h3>
+
+    <table class="ex-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Exercise</th>
+          <th>Muscle group</th>
+          <th>Sets</th>
+          <th>Reps</th>
+          <th>Type</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let ex of plan!.exercises; let i = index">
+          <td>{{ ex.order || i + 1 }}</td>
+          <td>{{ ex.name }}</td>
+          <td>{{ ex.muscleGroup }}</td>
+          <td>{{ ex.sets ?? '-' }}</td>
+          <td>{{ ex.reps ?? '-' }}</td>
+          <td>
+            <span
+              class="badge badge-advanced"
+              *ngIf="ex.isAdvanced; else basicBadge"
+            >
+              Advanced
+            </span>
+            <ng-template #basicBadge>
+              <span class="badge badge-basic">Basic</span>
+            </ng-template>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #noExercises>
+    <div class="status-msg">
+      No exercises are linked to this plan yet.
+    </div>
+  </ng-template>
+</section>
+
+<div *ngIf="isLoading" class="status-msg">
+  Loading plan details...
+</div>

@@ -1,0 +1,150 @@
+.settings-page {
+  padding: 1.5rem;
+}
+
+.page-title {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.status-msg {
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+}
+
+.status-msg.error {
+  color: #c0392b;
+}
+
+.status-msg.success {
+  color: #27ae60;
+}
+
+.settings-card {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+}
+
+.card-title {
+  margin: 0 0 1rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.setting-row:last-child {
+  border-bottom: none;
+}
+
+.setting-info {
+  flex: 1;
+}
+
+.setting-label {
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.setting-desc {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.setting-control {
+  display: flex;
+  align-items: center;
+}
+
+/* Toggle switch */
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 24px;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: #ccc;
+  border-radius: 24px;
+  transition: 0.2s;
+}
+
+.slider:before {
+  position: absolute;
+  content: '';
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  border-radius: 50%;
+  transition: 0.2s;
+}
+
+.toggle-switch input:checked + .slider {
+  background-color: #ff9f1a;
+}
+
+.toggle-switch input:checked + .slider:before {
+  transform: translateX(22px);
+}
+
+/* Buttons */
+.actions {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.actions button {
+  border: none;
+  border-radius: 6px;
+  padding: 0.45rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: #ff9f1a;
+  color: #fff;
+  transition: background-color 0.15s ease, transform 0.05s ease;
+}
+
+.actions button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.actions button:not(:disabled):hover {
+  background-color: #f39c12;
+}
+
+.actions button:not(:disabled):active {
+  transform: translateY(1px);
+}
+
+.btn-secondary {
+  background-color: #bdc3c7;
+  color: #2c3e50;
+}
+
+.btn-secondary:hover {
+  background-color: #95a5a6;
+}

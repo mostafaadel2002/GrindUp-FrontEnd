@@ -1,0 +1,147 @@
+<section class="my-plans-page">
+  <h2 class="page-title">My Custom Workout Plans</h2>
+
+
+
+  <div *ngIf="isLoading" class="status-msg">
+    Loading your plans...
+  </div>
+
+  <div *ngIf="errorMessage" class="status-msg error">
+    {{ errorMessage }}
+  </div>
+
+  <div
+    *ngIf="!isLoading && !errorMessage && myPlans.length === 0"
+    class="status-msg"
+  >
+    You don't have any custom plans yet.
+  </div>
+
+  <div
+    class="plans-grid"
+    *ngIf="!isLoading && !errorMessage && myPlans.length > 0"
+  >
+    <div class="plan-card" *ngFor="let plan of myPlans">
+      <!-- لو مش فى مود Edit -->
+      <ng-container *ngIf="editingPlanId !== plan.id; else editTemplate">
+        <h3 class="plan-name">{{ plan.name }}</h3>
+
+        <p class="plan-level" *ngIf="plan.level">
+          Level: {{ plan.level }}
+        </p>
+
+        <p class="plan-goal" *ngIf="plan.goal">
+          Goal: {{ plan.goal }}
+        </p>
+
+        <p class="plan-desc">
+          {{ plan.description }}
+        </p>
+
+        <p class="plan-duration" *ngIf="plan.durationWeeks">
+          Duration: {{ plan.durationWeeks }} weeks
+        </p>
+
+        <div class="card-actions">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            (click)="startEdit(plan)"
+          >
+            Edit
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-danger"
+            (click)="deletePlan(plan)"
+          >
+            Delete
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-light"
+            [routerLink]="['/workout-plans', plan.id]"
+          >
+            View exercises
+          </button>
+        </div>
+      </ng-container>
+
+      <!-- مود Edit -->
+      <ng-template #editTemplate>
+        <form (ngSubmit)="saveEdit()">
+          <div class="form-row">
+            <label>Name</label>
+            <input
+              type="text"
+              [(ngModel)]="editModel.name"
+              name="name"
+              required
+            />
+          </div>
+
+          <div class="form-row">
+            <label>Level</label>
+            <input
+              type="text"
+              [(ngModel)]="editModel.level"
+              name="level"
+              placeholder="Beginner / Intermediate / Advanced"
+            />
+          </div>
+
+          <div class="form-row">
+            <label>Goal</label>
+            <input
+              type="text"
+              [(ngModel)]="editModel.goal"
+              name="goal"
+              placeholder="Fat loss / Muscle gain..."
+            />
+          </div>
+
+          <div class="form-row">
+            <label>Duration (weeks)</label>
+            <input
+              type="number"
+              [(ngModel)]="editModel.durationWeeks"
+              name="durationWeeks"
+              min="1"
+            />
+          </div>
+
+          <div class="form-row">
+            <label>Description</label>
+            <textarea
+              rows="3"
+              [(ngModel)]="editModel.description"
+              name="description"
+            ></textarea>
+          </div>
+
+          <div class="card-actions">
+            <button
+              type="submit"
+              class="btn btn-primary"
+              [disabled]="isSaving"
+            >
+              {{ isSaving ? 'Saving...' : 'Save' }}
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-secondary"
+              (click)="cancelEdit()"
+              [disabled]="isSaving"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </ng-template>
+    </div>
+  </div>
+</section>

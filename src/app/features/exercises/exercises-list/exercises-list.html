@@ -1,0 +1,52 @@
+<section class="exercises-page">
+  <h2 class="page-title">Exercises</h2>
+
+  <!-- توضيح الإعداد الحالي -->
+  <p class="settings-hint">
+    Advanced exercises:
+    <strong>{{ showAdvancedExercises ? 'ON' : 'OFF' }}</strong>
+  </p>
+
+  <div *ngIf="isLoading" class="status-msg">
+    Loading exercises...
+  </div>
+
+  <div *ngIf="errorMessage" class="status-msg error">
+    {{ errorMessage }}
+  </div>
+
+  <div
+    *ngIf="
+      !isLoading && !errorMessage && exercises && exercises.length === 0
+    "
+    class="status-msg"
+  >
+    No exercises found.
+  </div>
+
+  <div
+    class="exercises-grid"
+    *ngIf="
+      !isLoading && !errorMessage && exercises && exercises.length > 0
+    "
+  >
+    <div class="exercise-card" *ngFor="let ex of exercises">
+      <h3 class="exercise-name">
+        {{ ex.name }}
+        <span *ngIf="ex.isAdvanced" class="badge-advanced">
+          Advanced
+        </span>
+      </h3>
+
+      <p class="exercise-muscle">Muscle group: {{ ex.muscleGroup }}</p>
+      <p class="exercise-description">{{ ex.description }}</p>
+
+      <a class="exercise-muscle" [href]="ex.videoUrl" target="_blank">
+        Watch Video
+      </a>
+      <!-- <button type="button" class="details-btn" (click)="onViewDetails(ex)">
+        View details
+      </button> -->
+    </div>
+  </div>
+</section>

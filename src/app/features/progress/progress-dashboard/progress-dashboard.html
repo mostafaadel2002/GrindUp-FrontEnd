@@ -1,0 +1,155 @@
+<section class="progress-page">
+  <h2 class="page-title">Progress Tracking</h2>
+
+  <!-- رسائل حالة -->
+  <div *ngIf="errorMessage" class="status-msg error">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="isLoading" class="status-msg">
+    Loading your progress...
+  </div>
+
+  <!-- Form (Create + Edit) -->
+  <div class="progress-form-card">
+    <h3 class="form-title">
+      {{ isEditing ? 'Edit Progress' : 'Log New Progress' }}
+    </h3>
+
+    <form (ngSubmit)="onSubmit()">
+      <div class="form-row">
+        <label for="date">Date</label>
+        <input
+          id="date"
+          type="date"
+          [(ngModel)]="formModel.date"
+          name="date"
+          required
+        />
+      </div>
+
+      <div class="form-row grid-2">
+        <div>
+          <label for="weight">Weight (kg)</label>
+          <input
+            id="weight"
+            type="number"
+            step="0.1"
+            [(ngModel)]="formModel.weightKg"
+            name="weightKg"
+          />
+        </div>
+
+        <div>
+          <label for="bodyFat">Body Fat (%)</label>
+          <input
+            id="bodyFat"
+            type="number"
+            step="0.1"
+            [(ngModel)]="formModel.bodyFatPercent"
+            name="bodyFatPercent"
+          />
+        </div>
+      </div>
+
+      <div class="form-row grid-2">
+        <div>
+          <label for="duration">Workout Duration (min)</label>
+          <input
+            id="duration"
+            type="number"
+            [(ngModel)]="formModel.durationMinutes"
+            name="durationMinutes"
+          />
+        </div>
+
+        <div>
+          <label for="calories">Calories Burned</label>
+          <input
+            id="calories"
+            type="number"
+            [(ngModel)]="formModel.caloriesBurned"
+            name="caloriesBurned"
+          />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label for="notes">Notes</label>
+        <textarea
+          id="notes"
+          rows="2"
+          [(ngModel)]="formModel.notes"
+          name="notes"
+        ></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" [disabled]="isSaving">
+          {{ isSaving ? (isEditing ? 'Updating...' : 'Saving...') :
+             (isEditing ? 'Update Progress' : 'Save Progress') }}
+        </button>
+
+        <button
+          *ngIf="isEditing"
+          type="button"
+          class="btn-secondary"
+          (click)="onCancelEdit()"
+        >
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- قائمة الـ Progress -->
+  <div class="progress-list-card" *ngIf="!isLoading && progressList.length">
+    <h3 class="list-title">History</h3>
+
+    <table class="progress-table">
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Weight (kg)</th>
+      <th>Body Fat (%)</th>
+      <th>Duration (min)</th>
+      <th>Calories</th>
+      <th>Notes</th>
+      <th>Actions</th> <!-- جديد -->
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let p of progressList">
+      <td>{{ p.date | date: 'mediumDate' }}</td>
+      <td>{{ p.weightKg ?? '-' }}</td>
+      <td>{{ p.bodyFatPercent ?? '-' }}</td>
+      <td>{{ p.durationMinutes ?? '-' }}</td>
+      <td>{{ p.caloriesBurned ?? '-' }}</td>
+      <td class="notes-cell">
+        {{ p.notes || '-' }}
+      </td>
+      <td class="actions-cell">
+        <button type="button" class="btn-small" (click)="onEdit(p)">
+          Edit
+        </button>
+        <button
+          type="button"
+          class="btn-small btn-danger"
+          (click)="onDelete(p)"
+        >
+          Delete
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+  </div>
+
+  <div
+    *ngIf="!isLoading && !progressList.length"
+    class="status-msg"
+  >
+    No progress records yet. Start by logging your first workout.
+  </div>
+</section>

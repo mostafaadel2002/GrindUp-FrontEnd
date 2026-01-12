@@ -1,0 +1,47 @@
+<section class="my-plan-page">
+  <h2 class="page-title">My Plan</h2>
+
+  <div *ngIf="isLoading" class="status-msg">
+    Loading your current plan...
+  </div>
+
+  <div *ngIf="errorMessage" class="status-msg error">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="!isLoading && !errorMessage && !activePlan" class="status-msg">
+    You don't have an active workout plan yet.
+    Go to <a routerLink="/workout-plans">Workout Plans</a> and choose one.
+  </div>
+
+  <div *ngIf="activePlan" class="plan-card">
+    <h3 class="plan-name">{{ activePlan.workoutPlanName }}</h3>
+
+    <p class="plan-level">
+      Status: {{ activePlan.isActive ? 'Active' : 'Inactive' }}
+    </p>
+
+    <p class="plan-start">
+      Saved at:
+      {{ activePlan.savedAt | date: 'medium' }}
+    </p>
+
+    <div class="plan-actions">
+      <button
+        class="btn-danger"
+        (click)="onRemovePlan()"
+        [disabled]="isRemoving"
+      >
+        {{ isRemoving ? 'Removing...' : 'Remove this plan' }}
+      </button>
+
+      <button
+        type="button"
+        class="details-btn"
+        [routerLink]="['/workout-plans', activePlan.workoutPlanId]"
+      >
+        View exercises
+      </button>
+    </div>
+  </div>
+</section>

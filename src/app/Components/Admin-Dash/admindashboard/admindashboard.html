@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="admindashboard.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="text-center mb-5">Admin Dashboard</h1>
+            </div>
+        </div>
+
+        <!-- Manage Exercises -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Manage Exercises</h3>
+                    </div>
+                    <div class="card-body">
+                        <button class="btn btn-warning me-2 mb-2" [routerLink]="['/admin/exercises']">Manage Exercises</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Manage Plans -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Manage Plans</h3>
+                    </div>
+                    <div class="card-body">
+                        <button class="btn btn-primary mb-2"  [routerLink]="['/admin/workout-plans']">Manage Plans</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--add Exercises to plan -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Add Exercises to plan</h3>
+                    </div>
+                    <div class="card-body">
+                        <button class="btn btn-info mb-2"  [routerLink]="['/admin/workout-plans/:id/exercises']">Add Exercises to plan</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

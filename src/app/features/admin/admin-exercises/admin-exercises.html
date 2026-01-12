@@ -1,0 +1,129 @@
+<section class="admin-page">
+  <h2 class="page-title">Admin – Manage Exercises</h2>
+
+  <div *ngIf="errorMessage" class="status-msg error">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="isLoading" class="status-msg">
+    Loading exercises...
+  </div>
+
+  <!-- Form Create / Edit -->
+  <div class="form-card">
+    <h3 class="form-title">
+      {{ editingId === null ? 'Create Exercise' : 'Edit Exercise' }}
+    </h3>
+
+    <form (ngSubmit)="save()">
+      <div class="form-row">
+        <label>Name</label>
+        <input
+          type="text"
+          [(ngModel)]="formModel.name"
+          name="name"
+          required
+        />
+      </div>
+
+      <div class="form-row">
+        <label>Muscle Group</label>
+        <input
+          type="text"
+          [(ngModel)]="formModel.muscleGroup"
+          name="muscleGroup"
+          placeholder="Chest / Back / Legs..."
+        />
+      </div>
+
+      <div class="form-row">
+        <label>Video URL</label>
+        <input
+          type="text"
+          [(ngModel)]="formModel.videoUrl"
+          name="videoUrl"
+          placeholder="https://youtube.com/..."
+        />
+      </div>
+
+      <div class="form-row">
+        <label>Description</label>
+        <textarea
+          rows="3"
+          [(ngModel)]="formModel.description"
+          name="description"
+        ></textarea>
+      </div>
+
+      <div class="form-row checkbox-row">
+        <label>
+          <input
+            type="checkbox"
+            [(ngModel)]="formModel.isAdvanced"
+            name="isAdvanced"
+          />
+          Advanced Exercise
+        </label>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" [disabled]="isSaving">
+          {{ isSaving ? 'Saving...' : (editingId === null ? 'Create' : 'Save') }}
+        </button>
+        <button
+          type="button"
+          class="btn-secondary"
+          (click)="cancelEdit()"
+          *ngIf="editingId !== null"
+        >
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- List -->
+  <div class="list-card" *ngIf="!isLoading && exercises.length">
+    <h3 class="list-title">Existing Exercises</h3>
+
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Muscle Group</th>
+          <th>Advanced</th>
+          <th>Video</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let ex of exercises">
+          <td>{{ ex.name }}</td>
+          <td>{{ ex.muscleGroup || '-' }}</td>
+          <td>{{ ex.isAdvanced ? 'Yes' : 'No' }}</td>
+          <td>
+            <a
+              *ngIf="ex.videoUrl"
+              [href]="ex.videoUrl"
+              target="_blank"
+              rel="noopener"
+              >Open</a
+            >
+          </td>
+          <td class="actions-cell">
+            <button type="button" class="btn-small" (click)="startEdit(ex)">
+              Edit
+            </button>
+            <button
+              type="button"
+              class="btn-small btn-danger"
+              (click)="delete(ex)"
+            >
+              Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

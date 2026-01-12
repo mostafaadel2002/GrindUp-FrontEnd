@@ -1,0 +1,54 @@
+<section class="workout-plans-page">
+  <h2 class="page-title">Workout Plans</h2>
+
+  <!-- زر إنشاء خطة مخصصة -->
+  <div class="actions-bar">
+    <button class="create-btn" routerLink="/custom-plans/create">
+      + Create Custom Plan
+    </button>
+  </div>
+
+  <!-- رسائل الحالة -->
+  <div *ngIf="isLoading" class="status-msg">
+    Loading workout plans...
+  </div>
+
+  <div *ngIf="errorMessage" class="status-msg error">
+    {{ errorMessage }}
+  </div>
+
+  <div
+    *ngIf="!isLoading && !errorMessage && workoutPlans.length === 0"
+    class="status-msg"
+  >
+    No workout plans available.
+  </div>
+
+  <!-- قائمة الخطط -->
+  <div
+    class="plans-grid"
+    *ngIf="!isLoading && !errorMessage && workoutPlans.length > 0"
+  >
+    <div class="plan-card" *ngFor="let plan of workoutPlans">
+      <h3 class="plan-name">{{ plan.name }}</h3>
+      <p class="plan-level">Level: {{ plan.level }}</p>
+      <p class="plan-description">
+        {{ plan.description }}
+      </p>
+
+      <div class="plan-actions">
+        <button type="button" class="use-btn" (click)="onUsePlan(plan)">
+          Use this plan
+        </button>
+
+        <button
+          type="button"
+          class="details-btn"
+          [routerLink]="['/workout-plans', plan.id]"
+        >
+          View exercises
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

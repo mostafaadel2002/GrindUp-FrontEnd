@@ -1,0 +1,77 @@
+.exercises-page {
+  padding: 1.5rem;
+}
+
+.page-title {
+  font-size: 1.8rem;
+  margin-bottom: 0.3rem;
+}
+
+.settings-hint {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 0.8rem;
+}
+
+.status-msg {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+.status-msg.error {
+  color: #c0392b;
+}
+
+.exercises-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.exercise-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem;
+  background-color: #fff;
+}
+
+.exercise-name {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+}
+
+.exercise-muscle {
+  margin: 0 0 0.5rem;
+  font-weight: 500;
+  color: #555;
+}
+
+.exercise-description {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 0.75rem;
+}
+
+.details-btn {
+  padding: 0.4rem 0.9rem;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+/* Badge */
+.badge-advanced {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: #e74c3c;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+

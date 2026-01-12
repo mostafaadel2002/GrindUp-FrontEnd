@@ -1,0 +1,126 @@
+<section class="admin-page">
+  <h2 class="page-title">Admin – Manage Workout Plans</h2>
+
+  <div *ngIf="errorMessage" class="status-msg error">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="isLoading" class="status-msg">
+    Loading plans...
+  </div>
+
+  <div class="form-card">
+    <h3 class="form-title">
+      {{ editingId === null ? 'Create Plan' : 'Edit Plan' }}
+    </h3>
+
+    <form (ngSubmit)="save()">
+      <div class="form-row">
+        <label>Name</label>
+        <input
+          type="text"
+          [(ngModel)]="formModel.name"
+          name="name"
+          required
+        />
+      </div>
+
+      <div class="form-row">
+        <label>Level</label>
+        <input
+          type="text"
+          [(ngModel)]="formModel.level"
+          name="level"
+          placeholder="Beginner / Intermediate / Advanced"
+        />
+      </div>
+
+      <div class="form-row">
+        <label>Goal</label>
+        <input
+          type="text"
+          [(ngModel)]="formModel.goal"
+          name="goal"
+          placeholder="Fat loss / Muscle gain..."
+        />
+      </div>
+
+      <div class="form-row">
+        <label>Duration (weeks)</label>
+        <input
+          type="number"
+          [(ngModel)]="formModel.durationWeeks"
+          name="durationWeeks"
+          min="1"
+        />
+      </div>
+
+      <div class="form-row">
+        <label>Description</label>
+        <textarea
+          rows="3"
+          [(ngModel)]="formModel.description"
+          name="description"
+        ></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" [disabled]="isSaving">
+          {{ isSaving ? 'Saving...' : (editingId === null ? 'Create' : 'Save') }}
+        </button>
+        <button
+          type="button"
+          class="btn-secondary"
+          (click)="cancelEdit()"
+          *ngIf="editingId !== null"
+        >
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="list-card" *ngIf="!isLoading && plans.length">
+    <h3 class="list-title">Existing Plans</h3>
+
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Level</th>
+          <th>Goal</th>
+          <th>Duration</th>
+          <th>Manage Exercises</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let plan of plans">
+          <td>{{ plan.name }}</td>
+          <td>{{ plan.level || '-' }}</td>
+          <td>{{ plan.goal || '-' }}</td>
+          <td>
+            {{ plan.durationWeeks ? (plan.durationWeeks + ' weeks') : '-' }}
+          </td>
+          <td>
+            <a [routerLink]="['/admin/workout-plans', plan.id, 'exercises']">
+              Edit plan exercises
+            </a>
+          </td>
+          <td class="actions-cell">
+            <button type="button" class="btn-small" (click)="startEdit(plan)">
+              Edit
+            </button>
+            <button
+              type="button"
+              class="btn-small btn-danger"
+              (click)="delete(plan)"
+            >
+              Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

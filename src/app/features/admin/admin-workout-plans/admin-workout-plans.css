@@ -1,0 +1,118 @@
+.admin-page {
+  padding: 1.5rem;
+}
+
+.page-title {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.status-msg {
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+}
+
+.status-msg.error {
+  color: #c0392b;
+}
+
+.form-card,
+.list-card {
+  background-color: #fff;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.form-title,
+.list-title {
+  margin: 0 0 0.75rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.form-row {
+  margin-bottom: 0.75rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-row label {
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+  font-weight: 500;
+}
+
+.form-row input,
+.form-row textarea {
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  padding: 0.4rem 0.55rem;
+  font-size: 0.9rem;
+}
+
+.checkbox-row {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.form-actions button {
+  border: none;
+  border-radius: 6px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: #27ae60;
+  color: #fff;
+}
+
+.btn-secondary {
+  background-color: #bdc3c7;
+  color: #2c3e50;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.admin-table th,
+.admin-table td {
+  border-bottom: 1px solid #eee;
+  padding: 0.45rem 0.4rem;
+  text-align: left;
+}
+
+.admin-table th {
+  background-color: #fafafa;
+  font-weight: 600;
+}
+
+.actions-cell {
+  white-space: nowrap;
+}
+
+.btn-small {
+  border: none;
+  border-radius: 5px;
+  padding: 0.25rem 0.55rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+  background-color: #3498db;
+  color: #fff;
+  margin-right: 0.25rem;
+}
+
+.btn-small.btn-danger {
+  background-color: #e74c3c;
+}

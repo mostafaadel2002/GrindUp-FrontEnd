@@ -1,0 +1,69 @@
+<div class="home-container">
+
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="badge">
+        <span class="pulse-dot"></span>
+        <span class="badge-text">Track. Train. Transform.</span>
+      </div>
+
+      <h1 class="hero-title">
+        Your Personal
+        <span class="gradient-text">Fitness Companion</span>
+      </h1>
+
+      <p class="hero-description">
+        Track your workouts, monitor progress, and achieve your fitness goals with our intuitive gym tracking application
+      </p>
+
+      <div class="hero-buttons">
+        <button class="btn-gradient" [routerLink]="['/exercises']">
+          <span>Start Tracking Now</span>
+          <span class="material-icons">chevron_right</span>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Quotes -->
+    <div class="quotes-grid">
+      <div class="quote-card" *ngFor="let quote of quotes">
+        <div class="quote-text">"{{ quote.text }}"</div>
+        <div class="quote-author">{{ quote.author }}</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="features">
+    <div class="features-content">
+      <div class="section-header">
+        <h2 class="section-title">Everything You Need to Succeed</h2>
+        <p class="section-subtitle">Powerful features to help you reach your fitness goals</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card" *ngFor="let feature of features">
+          <div class="feature-icon">
+            <span class="material-icons">{{ feature.icon }}</span>
+          </div>
+          <h3 class="feature-title">{{ feature.title }}</h3>
+          <p class="feature-description">{{ feature.description }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta">
+    <div class="cta-card">
+      <h2 class="cta-title">Ready to Transform Your Fitness Journey?</h2>
+      <p class="cta-description">Join thousands of users already tracking their way to success</p>
+      <button class="btn-white"  [routerLink]="['/register']">Create Free Account</button>
+    </div>
+  </section>
+
+
+</div>

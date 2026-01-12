@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrindUp</title>
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+<header class="navbar">
+  <div class="nav-container">
+
+    <!-- Left Section -->
+    <div class="nav-left">
+      <div class="logo">
+        <a [routerLink]="['/home']">
+          <h2>GrindUp</h2>
+        </a>
+      </div>
+
+      <nav class="nav-menu">
+        <a class="nav-link" [routerLink]="['/exercises']">Exercises</a>
+        <a class="nav-link" [routerLink]="['/workout-plans']">Workout Plans</a>
+        <a class="nav-link" [routerLink]="['/my-plan']">My Plan</a>
+        <a class="nav-link" routerLink="/my-custom-plans" routerLinkActive="active">
+    My Custom Plans
+  </a>
+        <a class="nav-link" [routerLink]="['/progress']">Progress</a>
+        <a class="nav-link" [routerLink]="['/settings']">Settings</a>
+      </nav>
+    </div>
+
+    <!-- Center Section -->
+
+
+    <!-- Right Section -->
+    <div class="nav-right">
+
+      <!-- Login / Logout -->
+      <div class="nav-right">
+        <a *ngIf="!_AuthService.loggedin()" [routerLink]="['/login']">
+          Log in
+        </a>
+
+        <a *ngIf="_AuthService.loggedin()"
+           (click)="_AuthService.logout()"
+           [routerLink]="['/home']">
+          Log out
+        </a>
+      </div>
+
+      <!-- Profile -->
+      <nav class="nav-menu">
+        <a [routerLink]="['/myprofile']" class="nav-link">My Profile</a>
+      </nav>
+
+    </div>
+
+  </div>
+</header>
+
+
+
+<router-outlet  ></router-outlet>
+
+
+
+</body>

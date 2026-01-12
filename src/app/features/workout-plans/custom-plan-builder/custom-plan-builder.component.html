@@ -1,0 +1,113 @@
+<section class="custom-plan-page" [formGroup]="planForm">
+  <h2 class="page-title">Create Custom Workout Plan</h2>
+
+  <div *ngIf="errorMessage" class="status-msg error">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="successMessage" class="status-msg success">
+    {{ successMessage }}
+  </div>
+
+  <!-- Plan basic info -->
+  <div class="plan-basic">
+    <div class="form-group">
+      <label>Plan Name *</label>
+      <input type="text" formControlName="name" />
+    </div>
+
+    <div class="form-group">
+      <label>Level *</label>
+      <select formControlName="level">
+        <option value="Beginner">Beginner</option>
+        <option value="Intermediate">Intermediate</option>
+        <option value="Advanced">Advanced</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Goal *</label>
+      <select formControlName="goal">
+        <option value="Lose fat">Lose fat</option>
+        <option value="Build muscle">Build muscle</option>
+        <option value="Increase strength">Increase strength</option>
+        <option value="Improve endurance">Improve endurance</option>
+        <option value="General fitness">General fitness</option>
+        <option value="Maintain weight">Maintain weight</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Duration (weeks) *</label>
+      <input type="number" formControlName="durationWeeks" min="1" />
+    </div>
+
+    <div class="form-group full-width">
+      <label>Description</label>
+      <textarea rows="3" formControlName="description"></textarea>
+    </div>
+  </div>
+
+  <!-- Exercises list -->
+  <h3 class="sub-title">Select exercises and set reps/sets</h3>
+
+  <div *ngIf="isLoadingExercises" class="status-msg">
+    Loading exercises...
+  </div>
+
+  <div
+    class="exercises-list"
+    *ngIf="!isLoadingExercises && exercises.length > 0"
+  >
+    <div class="exercise-row" *ngFor="let ex of exercises">
+      <div class="exercise-main">
+        <input
+          type="checkbox"
+          [checked]="isExerciseSelected(ex.id)"
+          (change)="onToggleExercise(ex, $event)"
+        />
+        <div class="exercise-info">
+          <div class="exercise-name">
+            {{ ex.name }}
+            <span *ngIf="ex.isAdvanced" class="badge-advanced">Advanced</span>
+          </div>
+          <div class="exercise-muscle">
+            {{ ex.muscleGroup }}
+          </div>
+        </div>
+      </div>
+
+      <!-- ✅ هنا التعديل المهم -->
+      <div
+        class="exercise-config"
+        *ngIf="getExerciseGroup(ex.id) as exGroup"
+        [formGroup]="exGroup"
+      >
+        <div class="small-group">
+          <label>Order</label>
+          <input type="number" formControlName="order" min="1" />
+        </div>
+        <div class="small-group">
+          <label>Sets</label>
+          <input type="number" formControlName="sets" min="1" />
+        </div>
+        <div class="small-group">
+          <label>Reps</label>
+          <input type="number" formControlName="reps" min="1" />
+        </div>
+      </div>
+      <!-- ✅ انتهى الجزء المعدل -->
+    </div>
+  </div>
+
+  <div class="actions">
+    <button
+      type="button"
+      class="btn-primary"
+      (click)="onSubmit()"
+      [disabled]="isSaving"
+    >
+      {{ isSaving ? 'Saving...' : 'Save Custom Plan' }}
+    </button>
+  </div>
+</section>

@@ -1,0 +1,116 @@
+.workout-plans-page {
+  padding: 1.5rem;
+}
+
+.page-title {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.status-msg {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+.status-msg.error {
+  color: #c0392b;
+}
+
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.plan-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem;
+  background-color: #fff;
+}
+
+.plan-name {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+}
+
+.plan-level {
+  margin: 0 0 0.5rem;
+  font-weight: 500;
+  color: #555;
+}
+
+.plan-description {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 0.75rem;
+}
+
+.use-btn {
+  padding: 0.4rem 0.9rem;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+
+.plan-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.use-btn,
+.details-btn {
+  padding: 0.4rem 0.9rem;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.use-btn {
+  background-color: #ff9f1a;
+  color: #fff;
+}
+
+.details-btn {
+  background-color: #ecf0f1;
+  color: #2c3e50;
+}
+
+.actions-bar {
+  margin-bottom: 1rem;
+  text-align: right;
+}
+
+.create-btn {
+  background-color: #27ae60;
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+}
+
+.actions-bar {
+  margin-bottom: 1rem;
+  text-align: right;
+}
+
+.create-btn {
+  background-color: #27ae60;
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+}
+.create-btn:hover {
+  background-color: #1e874b;
+}
+
